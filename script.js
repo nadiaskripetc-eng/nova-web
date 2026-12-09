@@ -67,7 +67,11 @@ if (form) {
     if (button) button.disabled = true;
 
     try {
-      const response = await fetch('https://nova-web-site.netlify.app/.netlify/functions/send-telegram', {
+      const functionUrl = typeof window !== 'undefined'
+        && window.location.hostname === 'nadiaskripetc-eng.github.io'
+        ? 'https://nova-web-site.netlify.app/.netlify/functions/send-telegram'
+        : '/.netlify/functions/send-telegram';
+      const response = await fetch(functionUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
