@@ -21,3 +21,24 @@
 .privacy{font-size:9px}
 .honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 @media(max-width:680px){.header-cta{display:none}.projects article h3{align-items:flex-start}.projects article h3 a{white-space:normal}.section-head>p{font-size:12px}.service-list p,.steps p{font-size:12px}}
+
+/* Commercial content, additional portfolio cards, and FAQ */
+.paroclean:before{background:radial-gradient(circle at 78% 22%,#d5d5c2,transparent 31%),linear-gradient(130deg,#343a34,#a5a48f)}
+.dimmarket:before{background:radial-gradient(circle at 78% 20%,#c8aa73,transparent 30%),linear-gradient(130deg,#303a33,#8a7858)}
+.service-list ul{list-style:none;padding:0;margin:0 0 18px}
+.service-list li{font-size:10px;line-height:1.7;color:#a4a79d;padding:4px 0}
+.service-list li:before{content:'✓';color:#d4d7c9;margin-right:8px}
+.service-list b{margin:18px 0}
+.cta-copy{max-width:460px;margin:0 auto 24px;font-size:12px;line-height:1.8;color:#6f736a}
+.faq{background:#171918}
+.faq-list{border-top:1px solid #393b36}
+.faq-list details{border-bottom:1px solid #393b36}
+.faq-list summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 4px;font-size:13px;cursor:pointer;list-style:none}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:'+';font-size:20px;color:#a0a294}
+.faq-list details[open] summary:after{content:'−'}
+.faq-list details p{max-width:760px;margin:0;padding:0 32px 20px 4px;font-size:12px;line-height:1.8;color:#a1a49b}
+.btn,#burger,nav a,.contact-links a{min-height:44px}
+#burger{min-width:44px;align-items:center;justify-content:center}
+@media(max-width:760px){header{height:66px;padding:0 6vw}#burger{display:flex;order:3}header .header-cta{display:none}header nav{display:none}header nav.open{display:flex;position:absolute;top:66px;left:0;right:0;background:#101111;flex-direction:column;align-items:flex-start;padding:16px 7vw;border-bottom:1px solid #30322f;gap:4px}header nav.open a{font-size:12px;width:100%;display:flex;align-items:center}.projects{grid-template-columns:1fr}.project{height:330px}.service-list{grid-template-columns:1fr}.service-list>div,.service-list>div:nth-child(even){padding:23px 0;border-left:0}.service-list p{min-height:0}.package-grid{grid-template-columns:1fr}.faq-list summary{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}

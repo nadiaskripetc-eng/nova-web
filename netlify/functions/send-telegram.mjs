@@ -8,6 +8,9 @@ const ALLOWED_SERVICES = new Set([
   'Landing Page',
   'Сайт для бізнесу',
   'Інтернет-магазин',
+  'Редизайн сайту',
+  'SEO-підготовка',
+  'Підтримка сайту',
   'Інше',
 ]);
 
@@ -117,7 +120,7 @@ export default async (request) => {
     return response(502, 'Не вдалося надіслати заявку в Telegram.', headers);
   }
 
-  return response(200, 'Заявку успішно надіслано!', headers);
+  return response(200, 'Заявку надіслано. Після ознайомлення я відповім за вказаним контактом.', headers);
 };
 
 export const config = {
