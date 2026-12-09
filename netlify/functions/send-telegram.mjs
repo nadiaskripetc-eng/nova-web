@@ -41,8 +41,10 @@ export default async (request) => {
   if (request.method !== 'POST') return response(405, 'Метод не підтримується.', headers);
 
   const contentType = request.headers.get('content-type') || '';
-  if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
-    return response(415, 'Очікується JSON-запит.', headers);
+  const isJsonContentType = /^application\/json(?:\s*;|$)/i.test(contentType);
+  const isFormContentType = /^application\/x-www-form-urlencoded(?:\s*;|$)/i.test(contentType);
+  if (!isJsonContentType && !isFormContentType) {
+    return response(415, 'Очікується JSON або дані форми.', headers);
   }
 
   let rawBody;
@@ -57,7 +59,9 @@ export default async (request) => {
 
   let data;
   try {
-    data = JSON.parse(rawBody);
+    data = isJsonContentType
+      ? JSON.parse(rawBody)
+      : Object.fromEntries(new URLSearchParams(rawBody));
   } catch {
     return response(400, 'Некоректний формат заявки.', headers);
   }

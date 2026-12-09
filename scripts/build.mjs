@@ -1,4 +1,4 @@
-import { copyFile, mkdir } from 'node:fs/promises';
+import { copyFile, mkdir, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,9 +11,12 @@ const publicFiles = [
   'robots.txt',
   'sitemap.xml',
   'favicon.svg',
-  'og-image.svg',
+  'og-image.png',
 ];
 
+if (outputDirectory === resolve(projectRoot, 'dist')) {
+  await rm(outputDirectory, { recursive: true, force: true });
+}
 await mkdir(outputDirectory, { recursive: true });
 await Promise.all(publicFiles.map((file) => copyFile(join(projectRoot, file), join(outputDirectory, file))));
 console.log(`Prepared ${publicFiles.length} public files in ${outputDirectory}`);

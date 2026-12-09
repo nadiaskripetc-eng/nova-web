@@ -40,5 +40,7 @@
 .faq-list details p{max-width:760px;margin:0;padding:0 32px 20px 4px;font-size:12px;line-height:1.8;color:#a1a49b}
 .btn,#burger,nav a,.contact-links a{min-height:44px}
 #burger{min-width:44px;align-items:center;justify-content:center}
+.projects article h3 a,.service-list a,.package-grid article>a{display:inline-flex;align-items:center;min-height:44px}
+.package-scope-note{font-size:12px;max-width:900px}
 @media(max-width:760px){header{height:66px;padding:0 6vw}#burger{display:flex;order:3}header .header-cta{display:none}header nav{display:none}header nav.open{display:flex;position:absolute;top:66px;left:0;right:0;background:#101111;flex-direction:column;align-items:flex-start;padding:16px 7vw;border-bottom:1px solid #30322f;gap:4px}header nav.open a{font-size:12px;width:100%;display:flex;align-items:center}.projects{grid-template-columns:1fr}.project{height:330px}.service-list{grid-template-columns:1fr}.service-list>div,.service-list>div:nth-child(even){padding:23px 0;border-left:0}.service-list p{min-height:0}.package-grid{grid-template-columns:1fr}.faq-list summary{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
