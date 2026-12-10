@@ -44,3 +44,8 @@
 .package-scope-note{font-size:12px;max-width:900px}
 @media(max-width:760px){header{height:66px;padding:0 6vw}#burger{display:flex;order:3}header .header-cta{display:none}header nav{display:none}header nav.open{display:flex;position:absolute;top:66px;left:0;right:0;background:#101111;flex-direction:column;align-items:flex-start;padding:16px 7vw;border-bottom:1px solid #30322f;gap:4px}header nav.open a{font-size:12px;width:100%;display:flex;align-items:center}.projects{grid-template-columns:1fr}.project{height:330px}.service-list{grid-template-columns:1fr}.service-list>div,.service-list>div:nth-child(even){padding:23px 0;border-left:0}.service-list p{min-height:0}.package-grid{grid-template-columns:1fr}.faq-list summary{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+
+/* Lighthouse contrast fixes for small text on light and dark surfaces. */
+.browser-top{color:#5d6158}
+.art-caption,.service-list small,.contact-links small,.privacy,body>footer p,.contact input::placeholder,.contact textarea::placeholder{color:#a1a49b}
+.statement .eyebrow,.statement h2 em,.statement>p:last-child,.packages .eyebrow,.packages h2 em,.packages .section-head>p,.package-grid small,.package-grid article>p,.package-scope-note,.cta .eyebrow,.cta h2 em,.cta-copy{color:#5d6158}
