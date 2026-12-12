@@ -27,6 +27,11 @@ export default async (request) => {
   const headers = {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
+    'Content-Security-Policy': "default-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+    'Referrer-Policy': 'no-referrer',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400',
@@ -90,8 +95,10 @@ export default async (request) => {
   }
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = '2139119180';
-  if (!token) return response(500, 'Налаштування бота відсутнє.', headers);
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId || !/^-?\d+$/.test(chatId)) {
+    return response(500, 'Налаштування бота відсутнє.', headers);
+  }
 
   const text = [
     '🔔 Нова заявка NOVA WEB',

@@ -8,7 +8,9 @@ Netlify
 - Публікується лише dist/; вихідний код функцій залишається поза publish directory.
 - Netlify Functions зберігаються у netlify/functions.
 - Функція заявки: /.netlify/functions/send-telegram
-- Додайте TELEGRAM_BOT_TOKEN у змінні середовища Netlify. Не зберігайте токен у файлах сайту.
+- Додайте TELEGRAM_BOT_TOKEN і TELEGRAM_CHAT_ID у змінні середовища Netlify зі scope Functions. Не зберігайте їх у файлах сайту.
+- Для Production задайте production-бота й чат одержувача. Для Deploy Previews використовуйте окремі тестові значення та тестовий чат; не спрямовуйте Preview-заявки в production-чат. Якщо ізольованих значень немає, не виконуйте надсилання з Preview.
+- Якщо використовуються Branch Deploys, задайте для цього контексту окремі тестові значення або не дозволяйте йому надсилати заявки.
 - Після публікації перевірте журнал deploy: Netlify має підтвердити застосування rate limit для функції.
 
 GitHub Pages
@@ -19,6 +21,6 @@ GitHub Pages
 - Якщо GitHub Pages стане основним доменом, оновіть canonical, Open Graph URL, sitemap, robots.txt і CORS allowlist.
 
 Перед релізом
-- Переконайтеся, що TELEGRAM_BOT_TOKEN налаштований у Netlify.
+- Переконайтеся, що TELEGRAM_BOT_TOKEN і TELEGRAM_CHAT_ID налаштовані в Netlify для контексту Functions, який публікується.
 - Перевірте актуальність телефона, Telegram та email у index.html.
 - Відправте контрольну заявку після підтвердження релізу та перевірте отримання в Telegram.

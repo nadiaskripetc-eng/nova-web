@@ -1,3 +1,15 @@
+const fontStylesheet = document.querySelector('[data-async-fonts]');
+if (fontStylesheet) {
+  const enableFonts = () => {
+    fontStylesheet.media = 'all';
+  };
+  if (fontStylesheet.sheet) {
+    enableFonts();
+  } else {
+    fontStylesheet.addEventListener('load', enableFonts, { once: true });
+  }
+}
+
 const burger = document.getElementById('burger');
 const nav = document.getElementById('nav');
 
