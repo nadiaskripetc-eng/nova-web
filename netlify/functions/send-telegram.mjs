@@ -16,8 +16,46 @@ const ALLOWED_SERVICES = new Set([
 
 const MAX_REQUEST_BYTES = 8 * 1024;
 
-function response(status, message, headers) {
-  return new Response(JSON.stringify({ message }), { status, headers });
+function response(status, message, headers, details = {}) {
+  return new Response(JSON.stringify({ message, ...details }), { status, headers });
+}
+
+function safeTelegramErrorDescription(description, errorCode) {
+  const normalized = typeof description === 'string'
+    ? description.replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase()
+    : '';
+
+  const knownReasons = new Map([
+    ['unauthorized', 'Telegram відхилив автентифікацію бота.'],
+    ['bad request: chat not found', 'Telegram не знайшов чат одержувача.'],
+    ['forbidden: bot was blocked by the user', 'Одержувач заблокував бота.'],
+    ["forbidden: bot can't initiate conversation with a user", 'Бот не може самостійно почати діалог із цим одержувачем.'],
+    ['forbidden: bot is not a member of the channel chat', 'Бот не має доступу до каналу.'],
+    ['bad request: not enough rights to send text messages to the chat', 'Боту бракує прав для надсилання повідомлень у цей чат.'],
+    ['bad request: message text is empty', 'Telegram отримав порожній текст повідомлення.'],
+    ['bad request: message is too long', 'Telegram відхилив надто довге повідомлення.'],
+  ]);
+  if (knownReasons.has(normalized)) return knownReasons.get(normalized);
+  if (/^too many requests(?:\s*:\s*retry after \d+)?$/.test(normalized)) {
+    return 'Telegram тимчасово обмежив частоту запитів.';
+  }
+
+  switch (errorCode) {
+    case 400: return 'Telegram відхилив параметри запиту.';
+    case 401: return 'Telegram відхилив автентифікацію бота.';
+    case 403: return 'Telegram заборонив надсилання в цей чат.';
+    case 429: return 'Telegram тимчасово обмежив частоту запитів.';
+    default: return 'Telegram API відхилив запит.';
+  }
+}
+
+function logTelegramResult({ httpStatus, telegramOk, errorCode, errorDescription }) {
+  const fields = { httpStatus, telegramOk, errorCode, errorDescription };
+  if (telegramOk && Number.isInteger(httpStatus) && httpStatus >= 200 && httpStatus < 300) {
+    console.info('[send-telegram] Telegram API result', fields);
+  } else {
+    console.warn('[send-telegram] Telegram API result', fields);
+  }
 }
 
 export default async (request) => {
@@ -130,18 +168,60 @@ export default async (request) => {
       body: JSON.stringify({ chat_id: chatId, text }),
       signal: AbortSignal.timeout(10000),
     });
-  } catch {
-    return response(502, 'Не вдалося зв’язатися з Telegram. Спробуйте пізніше.', headers);
+  } catch (error) {
+    const timedOut = error?.name === 'TimeoutError' || error?.name === 'AbortError';
+    const errorDescription = timedOut ? 'timeout' : 'network error';
+    logTelegramResult({
+      httpStatus: null,
+      telegramOk: false,
+      errorCode: null,
+      errorDescription,
+    });
+    return response(
+      502,
+      timedOut ? 'Telegram не відповів упродовж 10 секунд.' : 'Не вдалося зв’язатися з Telegram. Спробуйте пізніше.',
+      headers,
+      { reason: timedOut ? 'Перевищено час очікування відповіді Telegram.' : 'Мережева помилка під час звернення до Telegram.' },
+    );
   }
 
   let telegramResult;
   try {
     telegramResult = await telegramResponse.json();
   } catch {
-    return response(502, 'Telegram повернув неочікувану відповідь.', headers);
+    const errorDescription = 'invalid JSON response';
+    logTelegramResult({
+      httpStatus: telegramResponse.status,
+      telegramOk: false,
+      errorCode: null,
+      errorDescription,
+    });
+    return response(502, 'Telegram повернув неочікувану відповідь.', headers, {
+      telegram_http_status: telegramResponse.status,
+      telegram_ok: false,
+      reason: 'Telegram повернув некоректну JSON-відповідь.',
+    });
   }
-  if (!telegramResponse.ok || telegramResult?.ok !== true) {
-    return response(502, 'Не вдалося надіслати заявку в Telegram.', headers);
+  const telegramOk = telegramResult?.ok === true;
+  const errorCode = Number.isInteger(telegramResult?.error_code) ? telegramResult.error_code : null;
+  const errorDescription = telegramOk
+    ? null
+    : safeTelegramErrorDescription(telegramResult?.description, errorCode);
+  logTelegramResult({
+    httpStatus: telegramResponse.status,
+    telegramOk,
+    errorCode,
+    errorDescription,
+  });
+
+  if (!telegramResponse.ok || !telegramOk) {
+    const reason = errorDescription || `Telegram повернув HTTP ${telegramResponse.status} без успішного підтвердження.`;
+    return response(502, 'Не вдалося надіслати заявку в Telegram.', headers, {
+      telegram_http_status: telegramResponse.status,
+      telegram_ok: telegramOk,
+      telegram_error_code: errorCode,
+      reason,
+    });
   }
 
   return response(200, 'Заявку надіслано. Після ознайомлення я відповім за вказаним контактом.', headers);

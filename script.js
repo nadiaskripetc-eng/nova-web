@@ -101,7 +101,18 @@ if (form) {
         if (response.status === 429) {
           throw new Error('Забагато спроб. Спробуйте надіслати заявку трохи пізніше.');
         }
-        throw new Error(result.message || 'Не вдалося надіслати заявку. Спробуйте пізніше.');
+        const details = [];
+        if (Number.isInteger(result.telegram_http_status)) {
+          details.push(`HTTP Telegram ${result.telegram_http_status}`);
+        }
+        if (Number.isInteger(result.telegram_error_code)) {
+          details.push(`код ${result.telegram_error_code}`);
+        }
+        if (typeof result.reason === 'string' && result.reason.trim()) {
+          details.push(result.reason.trim());
+        }
+        const message = result.message || 'Не вдалося надіслати заявку. Спробуйте пізніше.';
+        throw new Error(details.length ? `${message} (${details.join('; ')})` : message);
       }
 
       if (note) note.textContent = result.message || 'Дякуємо! Заявку надіслано. Я зв’яжуся з вами.';
