@@ -94,9 +94,22 @@ export default async (request) => {
     return response(400, 'Оберіть послугу зі списку.', headers);
   }
 
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId || !/^-?\d+$/.test(chatId)) {
+  const token = typeof process.env.TELEGRAM_BOT_TOKEN === 'string'
+    ? process.env.TELEGRAM_BOT_TOKEN.trim()
+    : '';
+  const chatId = typeof process.env.TELEGRAM_CHAT_ID === 'string'
+    ? process.env.TELEGRAM_CHAT_ID.trim()
+    : '';
+  const tokenPresent = Boolean(token);
+  const chatIdPresent = Boolean(chatId);
+  const chatIdFormatValid = chatIdPresent && /^-?\d+$/.test(chatId);
+  console.info('[send-telegram] configuration flags', {
+    tokenPresent,
+    chatIdPresent,
+    chatIdFormatValid,
+  });
+
+  if (!tokenPresent || !chatIdPresent || !chatIdFormatValid) {
     return response(500, 'Налаштування бота відсутнє.', headers);
   }
 
