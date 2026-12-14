@@ -224,3 +224,53 @@ test('send-telegram Function and frontend report safe API diagnostics', async (t
     console.warn = originalWarn;
   }
 });
+
+test('frontend localizes a mocked Telegram failure without sending a request', async () => {
+  const script = await readFile(new URL('../script.js', import.meta.url), 'utf8');
+  const expectedReasons = {
+    uk: 'Telegram не знайшов чат одержувача.',
+    en: 'Telegram could not find the recipient chat.',
+    de: 'Telegram konnte den Empfänger-Chat nicht finden.',
+    pl: 'Telegram nie znalazł czatu odbiorcy.',
+    es: 'Telegram no encontró el chat del destinatario.',
+  };
+
+  for (const [lang, expectedReason] of Object.entries(expectedReasons)) {
+    const note = { textContent: '' };
+    const button = { disabled: false };
+    let submitHandler;
+    const form = {
+      addEventListener(type, callback) { if (type === 'submit') submitHandler = callback; },
+      querySelector() { return button; },
+      reset() {},
+    };
+    const document = {
+      documentElement: { lang },
+      querySelector() { return null; },
+      querySelectorAll() { return []; },
+      getElementById(id) { return id === 'form' ? form : id === 'note' ? note : null; },
+    };
+    class MockFormData { get(name) { return payload[name] ?? ''; } }
+    const fetch = async () => new Response(JSON.stringify({
+      message: 'Не вдалося надіслати заявку в Telegram.',
+      telegram_http_status: 400,
+      telegram_ok: false,
+      telegram_error_code: 400,
+      reason: 'Telegram не знайшов чат одержувача.',
+    }), { status: 502 });
+
+    runInNewContext(script, {
+      document,
+      window: { location: { hostname: 'deploy-preview-1--nova-web-site.netlify.app', hash: '' } },
+      FormData: MockFormData,
+      fetch,
+      Response,
+      Error,
+      TypeError,
+    });
+    await submitHandler({ preventDefault() {} });
+    assert.ok(note.textContent.includes(expectedReason), `${lang} should show its localized server reason`);
+    assert.ok(note.textContent.includes('400'));
+    if (lang !== 'uk') assert.doesNotMatch(note.textContent, /Telegram не знайшов чат/);
+  }
+});

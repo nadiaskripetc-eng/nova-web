@@ -3,6 +3,15 @@ NOVA WEB — статичний сайт і Netlify Function
 Поточний основний домен: https://nova-web-site.netlify.app/
 Canonical та sitemap налаштовані на цей домен.
 
+Мови та міжнародне SEO
+- Українська — основна версія за адресою /.
+- Англійська: /en/; німецька: /de/; польська: /pl/; іспанська: /es/.
+- Вміст мовних сторінок створюється під час `node scripts/build.mjs` із перекладів у scripts/locales.mjs.
+- Збірка створює окремі canonical, title, description, Open Graph і hreflang для кожної версії та генерує sitemap.xml з усіма п’ятьма URL.
+- Netlify Deploy Preview і Branch Deploy отримують `noindex,follow` через build context; Production залишається доступною для індексації.
+- Перемикач веде на ту саму мовну версію сторінки та зберігає активний розділ.
+- Підписи послуг перекладаються, але значення полів форми залишаються сумісними з незміненою Netlify Function.
+
 Netlify
 - Netlify збирає статичні файли командою node scripts/build.mjs у dist/ без встановлення залежностей.
 - Публікується лише dist/; вихідний код функцій залишається поза publish directory.

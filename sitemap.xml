@@ -1,7 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nova-web-site.netlify.app/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nova-web-site.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nova-web-site.netlify.app/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nova-web-site.netlify.app/de/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nova-web-site.netlify.app/pl/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://nova-web-site.netlify.app/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nova-web-site.netlify.app/" />
+  </url>
+  <url>
+    <loc>https://nova-web-site.netlify.app/en/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nova-web-site.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nova-web-site.netlify.app/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nova-web-site.netlify.app/de/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nova-web-site.netlify.app/pl/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://nova-web-site.netlify.app/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nova-web-site.netlify.app/" />
+  </url>
+  <url>
+    <loc>https://nova-web-site.netlify.app/de/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nova-web-site.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nova-web-site.netlify.app/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nova-web-site.netlify.app/de/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nova-web-site.netlify.app/pl/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://nova-web-site.netlify.app/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nova-web-site.netlify.app/" />
+  </url>
+  <url>
+    <loc>https://nova-web-site.netlify.app/pl/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nova-web-site.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nova-web-site.netlify.app/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nova-web-site.netlify.app/de/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nova-web-site.netlify.app/pl/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://nova-web-site.netlify.app/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nova-web-site.netlify.app/" />
+  </url>
+  <url>
+    <loc>https://nova-web-site.netlify.app/es/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nova-web-site.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nova-web-site.netlify.app/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nova-web-site.netlify.app/de/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nova-web-site.netlify.app/pl/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://nova-web-site.netlify.app/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nova-web-site.netlify.app/" />
   </url>
 </urlset>
