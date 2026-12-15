@@ -34,6 +34,14 @@ test('all localized pages expose unique canonical URLs, language metadata and hr
   assert.equal(canonicalUrls.size, 5);
 });
 
+test('Google Search Console verification tag is present once on all localized pages', async () => {
+  for (const locale of locales) {
+    const html = await pageFor(locale);
+    assert.equal((html.match(/name="google-site-verification"/g) || []).length, 1, `${locale.code} must contain one verification tag`);
+    assert.ok(html.includes('content="U6qMUWXRnCcpyZQOhIdkeGrs3kGL_-KLgHcQazNvpEs"'), `${locale.code} verification value must be preserved`);
+  }
+});
+
 test('translated pages do not leave Ukrainian copy untranslated', async () => {
   for (const locale of locales.filter(({ code }) => code !== 'uk')) {
     const html = (await pageFor(locale)).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
