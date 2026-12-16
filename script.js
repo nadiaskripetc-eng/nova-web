@@ -121,10 +121,13 @@ if (form) {
     if (button) button.disabled = true;
 
     try {
-      const functionUrl = typeof window !== 'undefined'
-        && window.location.hostname === 'nadiaskripetc-eng.github.io'
+      const host = typeof window === 'undefined' ? '' : window.location.hostname;
+      const isNetlifyPreview = /^(?:deploy-preview-\d+|[a-z0-9][a-z0-9-]*)--nova-web-site\.netlify\.app$/i.test(host);
+      const functionUrl = host === 'nadiaskripetc-eng.github.io'
         ? 'https://nova-web-site.netlify.app/.netlify/functions/send-telegram'
-        : '/.netlify/functions/send-telegram';
+        : isNetlifyPreview
+          ? '/.netlify/functions/send-telegram-preview'
+          : '/.netlify/functions/send-telegram';
       const response = await fetch(functionUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

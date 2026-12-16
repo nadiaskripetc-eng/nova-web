@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
-import handler, { config } from '../netlify/functions/send-telegram.mjs';
+import handler, { config } from '../netlify/functions/send-telegram-preview.mjs';
 
 const PREVIEW_ORIGIN = 'https://deploy-preview-1--nova-web-site.netlify.app';
-const FUNCTION_URL = `${PREVIEW_ORIGIN}/.netlify/functions/send-telegram`;
+const FUNCTION_URL = `${PREVIEW_ORIGIN}/.netlify/functions/send-telegram-preview`;
 const payload = {
   name: 'TEST NOVA WEB',
   contact: 'test@example.invalid',
@@ -22,8 +22,8 @@ const originalInfo = console.info;
 const originalWarn = console.warn;
 let logs;
 
-function request(body = payload, method = 'POST', origin = PREVIEW_ORIGIN) {
-  return new Request(FUNCTION_URL, {
+function request(body = payload, method = 'POST', origin = PREVIEW_ORIGIN, url = FUNCTION_URL) {
+  return new Request(url, {
     method,
     headers: { origin, 'content-type': 'application/json' },
     ...(method === 'POST' ? { body: JSON.stringify(body) } : {}),
@@ -200,16 +200,66 @@ test('send-telegram Function and frontend report safe API diagnostics', async (t
         TypeError,
       });
       await submitHandler({ preventDefault() {} });
-      assert.equal(requestedUrl, '/.netlify/functions/send-telegram');
+      assert.equal(requestedUrl, '/.netlify/functions/send-telegram-preview');
       assert.match(note.textContent, /HTTP Telegram 400/);
       assert.match(note.textContent, /код 400/);
       assert.match(note.textContent, /Telegram не знайшов чат одержувача/);
       assert.equal(button.disabled, false);
     });
 
+    await t.test('Preview Function rejects Production hosts and mismatched Preview origins', async () => {
+      const productionHost = request(
+        payload,
+        'POST',
+        'https://nova-web-site.netlify.app',
+        'https://nova-web-site.netlify.app/.netlify/functions/send-telegram-preview',
+      );
+      const otherPreviewOrigin = request(payload, 'POST', 'https://deploy-preview-2--nova-web-site.netlify.app');
+      const productionResult = await handler(productionHost);
+      const mismatchedPreviewResult = await handler(otherPreviewOrigin);
+      assert.equal(productionResult.status, 403);
+      assert.equal(mismatchedPreviewResult.status, 403);
+    });
+
+    await t.test('Production frontend continues to use the original Function endpoint', async () => {
+      const script = await readFile(new URL('../script.js', import.meta.url), 'utf8');
+      const note = { textContent: '' };
+      const button = { disabled: false };
+      let submitHandler;
+      let requestedUrl;
+      const form = {
+        addEventListener(type, callback) { if (type === 'submit') submitHandler = callback; },
+        querySelector() { return button; },
+        reset() {},
+      };
+      const document = {
+        querySelector() { return null; },
+        querySelectorAll() { return []; },
+        getElementById(id) { return id === 'form' ? form : id === 'note' ? note : null; },
+      };
+      class MockFormData { get(name) { return payload[name] ?? ''; } }
+      const fetch = async (url) => {
+        requestedUrl = url;
+        return new Response(JSON.stringify({ message: 'Заявку успішно надіслано!' }), { status: 200 });
+      };
+      runInNewContext(script, {
+        document,
+        window: { location: { hostname: 'nova-web-site.netlify.app' } },
+        FormData: MockFormData,
+        fetch,
+        Response,
+        Error,
+        TypeError,
+      });
+      await submitHandler({ preventDefault() {} });
+      assert.equal(requestedUrl, '/.netlify/functions/send-telegram');
+      assert.equal(note.textContent, 'Заявку успішно надіслано!');
+    });
+
     await t.test('rate limit and CORS preflight remain intact', async () => {
       assert.equal(config.rateLimit.windowLimit, 10);
       assert.equal(config.rateLimit.windowSize, 60);
+      assert.equal(config.path, '/.netlify/functions/send-telegram-preview');
       const result = await handler(request(undefined, 'OPTIONS'));
       assert.equal(result.status, 204);
       assert.equal(result.headers.get('access-control-allow-origin'), PREVIEW_ORIGIN);
