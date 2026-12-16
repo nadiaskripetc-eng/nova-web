@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">NOVA WEB — створення сайтів для бізнесу</title>
+  <desc id="description">Адаптивні сайти, портфоліо, послуги та прозорі стартові ціни.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2e0d7"/>
+      <stop offset="1" stop-color="#aeb0a3"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#101111"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <text x="86" y="108" fill="#a0a294" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="5">ВЕБСАЙТИ ДЛЯ БІЗНЕСУ · УКРАЇНА</text>
+  <text x="82" y="276" fill="#f2f0e9" font-family="Georgia,serif" font-size="104" font-weight="400" letter-spacing="-5">NOVA</text>
+  <text x="365" y="276" fill="#a0a294" font-family="Georgia,serif" font-size="104" font-weight="400" letter-spacing="-5">WEB</text>
+  <text x="88" y="342" fill="#c6c7bb" font-family="Arial,sans-serif" font-size="27">Створення адаптивних сайтів</text>
+  <text x="88" y="382" fill="#c6c7bb" font-family="Arial,sans-serif" font-size="27">для бізнесу та експертів</text>
+  <path d="M88 432H545" stroke="#55584f" stroke-width="2"/>
+  <text x="88" y="478" fill="#a0a294" font-family="Arial,sans-serif" font-size="17" letter-spacing="2">ПОРТФОЛІО  /  ПОСЛУГИ  /  СТАРТОВІ ЦІНИ</text>
+  <rect x="675" y="92" width="446" height="446" rx="3" fill="url(#panel)"/>
+  <rect x="675" y="92" width="446" height="38" fill="#f0efe9"/>
+  <circle cx="697" cy="111" r="5" fill="#a9aaa0"/><circle cx="715" cy="111" r="5" fill="#a9aaa0"/><circle cx="733" cy="111" r="5" fill="#a9aaa0"/>
+  <text x="698" y="174" fill="#53564d" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">DESIGNED TO MAKE AN IMPRESSION</text>
+  <text x="700" y="292" fill="#171918" font-family="Georgia,serif" font-size="68">Make your</text>
+  <text x="700" y="366" fill="#171918" font-family="Georgia,serif" font-size="68" font-style="italic">next move.</text>
+  <circle cx="1037" cy="407" r="93" fill="none" stroke="#77796e" stroke-width="2"/>
+  <circle cx="1037" cy="407" r="75" fill="none" stroke="#77796e" stroke-width="1"/>
+</svg>
